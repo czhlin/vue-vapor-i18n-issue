@@ -1,19 +1,20 @@
-import { createApp,vaporInteropPlugin } from 'vue';
-import { createI18n } from 'vue-i18n';
-import App from './App.vue';
+import { createApp, vaporInteropPlugin } from "vue";
+import { createI18n } from "vue-i18n";
+import App from "./App.vue";
 
 const i18n = createI18n({
-  locale: 'cn',
-  fallbackLocale: 'en',
+  legacy: false,
+  locale: "cn",
+  fallbackLocale: "en",
   messages: {
     en: {
-      mesasge: {
-        hello: 'hello world',
+      message: {
+        hello: "hello world",
       },
     },
     cn: {
       message: {
-        hello: '你好，世界',
+        hello: "你好，世界",
       },
     },
   },
@@ -22,4 +23,4 @@ const i18n = createI18n({
 const app = createApp(App);
 app.use(i18n);
 app.use(vaporInteropPlugin);
-app.mount('#app');
+app.mount("#app");
